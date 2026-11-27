@@ -1,0 +1,64 @@
+// Prevent packaging an incomplete kit and permit discovery of additional required components.
+use std::cli;
+
+pub fn kit_assembly_start() -> vector { [0, 0, 0] }
+
+pub fn kit_assembly_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 4.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 6.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "parts" && value>0.0 {
+            return [1, value, 1]; // stage_components
+        }
+    }
+    // assembly
+    if phase == 1.0 {
+        if event == "fitted" && value>0.0 && value<=saved {
+            return [1, saved-value, 2]; // attach_components
+        }
+        if event == "missing" && value>0.0 {
+            if saved > 9007199254740991.0 - value { return [phase, saved, 0]; }
+            return [1, saved+value, 3]; // expand_parts_list
+        }
+        if event == "pack" && saved==0.0 {
+            return [2, 0.0, 4]; // pack_kit
+        }
+    }
+    // sealed
+    if phase == 2.0 {
+        if event == "label" {
+            return [3, 0.0, 5]; // print_label
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn kit_assembly_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "stage_components"; }
+    if action == 2.0 { return "attach_components"; }
+    if action == 3.0 { return "expand_parts_list"; }
+    if action == 4.0 { return "pack_kit"; }
+    if action == 5.0 { return "print_label"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn kit_assembly_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = kit_assembly_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = kit_assembly_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}

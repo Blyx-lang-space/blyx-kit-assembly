@@ -1,0 +1,27 @@
+{
+  "kit_assembly_start": {
+    "prefix": "kit_assembly_start",
+    "body": "kit_assembly_start()",
+    "description": "Kit Assembly \u00b7 Prevent packaging an incomplete kit and permit discovery of additional required components."
+  },
+  "kit_assembly_step": {
+    "prefix": "kit_assembly_step",
+    "body": "kit_assembly_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Kit Assembly \u00b7 Prevent packaging an incomplete kit and permit discovery of additional required components."
+  },
+  "kit_assembly_command": {
+    "prefix": "kit_assembly_command",
+    "body": "kit_assembly_command(${1:snapshot})",
+    "description": "Kit Assembly \u00b7 Prevent packaging an incomplete kit and permit discovery of additional required components."
+  },
+  "kit_assembly_replay": {
+    "prefix": "kit_assembly_replay",
+    "body": "kit_assembly_replay(${1:events}, ${2:values})",
+    "description": "Kit Assembly \u00b7 Prevent packaging an incomplete kit and permit discovery of additional required components."
+  },
+  "Import kit_assembly": {
+    "prefix": "use_kit_assembly",
+    "body": "use vendor::kit_assembly::kit_assembly;",
+    "description": "Import the installed Kit Assembly module"
+  }
+}

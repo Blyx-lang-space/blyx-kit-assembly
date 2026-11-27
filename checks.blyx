@@ -1,0 +1,38 @@
+use std::cli;
+use vendor::kit_assembly::kit_assembly;
+
+fn main() {
+    let mut state = kit_assembly_start();
+    state = kit_assembly_step(state, "parts", 2.0);
+    println!(kit_assembly_command(state));
+    state = kit_assembly_step(state, "fitted", 2.0);
+    println!(kit_assembly_command(state));
+    state = kit_assembly_step(state, "missing", 1.0);
+    println!(kit_assembly_command(state));
+    state = kit_assembly_step(state, "pack", 0.0);
+    println!(kit_assembly_command(state));
+    state = kit_assembly_step(state, "fitted", 1.0);
+    println!(kit_assembly_command(state));
+    state = kit_assembly_step(state, "pack", 0.0);
+    println!(kit_assembly_command(state));
+    println!(len(kit_assembly_step([], "bad", 0.0)));
+    println!(kit_assembly_command(kit_assembly_step(kit_assembly_start(), "unrecognized", 0.0)));
+    println!(len(kit_assembly_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "parts");
+    events = args_push(events, "fitted");
+    events = args_push(events, "missing");
+    events = args_push(events, "fitted");
+    events = args_push(events, "pack");
+    println!(kit_assembly_command(kit_assembly_replay(events, [2, 2, 1, 1, 0])));
+    let branch_0 = kit_assembly_step([0, 0, 0], "parts", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && kit_assembly_command(branch_0) == "stage_components");
+    let branch_1 = kit_assembly_step([1, 1, 0], "fitted", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && kit_assembly_command(branch_1) == "attach_components");
+    let branch_2 = kit_assembly_step([1, 0, 0], "missing", 1.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && kit_assembly_command(branch_2) == "expand_parts_list");
+    let branch_3 = kit_assembly_step([1, 0, 0], "pack", 0.0);
+    println!(at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && kit_assembly_command(branch_3) == "pack_kit");
+    let branch_4 = kit_assembly_step([2, 0, 0], "label", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && kit_assembly_command(branch_4) == "print_label");
+}

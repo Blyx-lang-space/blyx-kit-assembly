@@ -1,0 +1,6 @@
+stage_components
+attach_components
+expand_parts_list
+reject
+attach_components
+pack_kit
