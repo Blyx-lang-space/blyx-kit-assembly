@@ -1,10 +1,12 @@
 # Kit Assembly
 
-![Package logo](https://github.com/Rahulchaube1/blyx-kit-assembly/raw/v0.1.1/editor/icon.png)
+![Brown pelican](https://github.com/Rahulchaube1/blyx-kit-assembly/raw/v0.1.2/editor/icon.png)
 
 Prevent packaging an incomplete kit and permit discovery of additional required components.
 
-Logistics, utilities and production · framework · 0.1.1
+Logistics, utilities and production · framework · 0.1.2
+
+Framework bird: Brown pelican.
 
 ## Drive the workflow
 
@@ -37,11 +39,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo kit_assembly@0.1.1
+nest demo kit_assembly@0.1.2
 blyxc native-run kit_assembly-demo/main.blyx
 ```
 
-Install with `nest add kit_assembly@0.1.1` and import `vendor::kit_assembly::kit_assembly`.
+Install with `nest add kit_assembly@0.1.2` and import `vendor::kit_assembly::kit_assembly`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 

@@ -2,7 +2,7 @@
   "name": "blyx-kit-assembly",
   "displayName": "Kit Assembly for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Prevent packaging an incomplete kit and permit discovery of additional required components.",
   "license": "MIT",
   "engines": {
