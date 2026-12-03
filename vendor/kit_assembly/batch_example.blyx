@@ -1,0 +1,13 @@
+use std::cli;
+use kit_assembly;
+use batch;
+
+fn main() {
+    let first = kit_assembly_replay_chunk(kit_assembly_start(), args_push(args_push(args_new(), "parts"), "unrecognized"), [2.0, 0]);
+    let checkpoint = kit_assembly_resume(first);
+    let tail = kit_assembly_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "fitted"), "missing"), "fitted"), "pack"), [2.0, 1.0, 1.0, 0.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(kit_assembly_command(checkpoint));
+    println!(kit_assembly_command(kit_assembly_resume(tail)));
+}
