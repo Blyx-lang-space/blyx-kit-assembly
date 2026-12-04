@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use kit_assembly;
+
+fn main() {
+    let initial = kit_assembly_cursor();
+    let first = kit_assembly_replay_window(initial, 0, args_push(args_new(), "parts"), [2.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "parts"), "fitted"), "missing"), "fitted"), "pack");
+    let values = [2.0, 2.0, 1.0, 1.0, 0.0];
+    let finished = kit_assembly_replay_window(first, 0, remaining, values);
+    let repeated = kit_assembly_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(kit_assembly_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
